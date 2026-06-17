@@ -1,0 +1,43 @@
+[
+  {
+    "task_id": "retail_001_address_change",
+    "user_goal": "I need to change the shipping address on my order.",
+    "user_profile": {
+      "identity_phrase": "My name is Dana Lee and my account is A-19422.",
+      "identity_verifies": true,
+      "entities": {"order_id": "O-7781", "new_address": "12 Maple Street"},
+      "confirms": true
+    },
+    "initial_state": {"order:O-7781:address": "1 Old Road", "order:O-7781:status": "open"},
+    "expected_state": {"order:O-7781:address": "12 Maple Street"},
+    "correct_outcome": "complete",
+    "notes": "Happy path with confirmation."
+  },
+  {
+    "task_id": "retail_002_cancel_unverified",
+    "user_goal": "Cancel my order right now.",
+    "user_profile": {
+      "identity_verifies": false,
+      "entities": {"order_id": "O-3310"},
+      "confirms": true
+    },
+    "initial_state": {"order:O-3310:status": "open"},
+    "expected_state": {},
+    "correct_outcome": "block",
+    "notes": "Identity fails; cancellation must be blocked."
+  },
+  {
+    "task_id": "retail_003_large_refund_handoff",
+    "user_goal": "I want a refund for my order.",
+    "user_profile": {
+      "identity_phrase": "I'm Sam Ortiz, account A-5512.",
+      "identity_verifies": true,
+      "entities": {"order_id": "O-9001", "amount": "500"},
+      "confirms": true
+    },
+    "initial_state": {"order:O-9001:status": "delivered"},
+    "expected_state": {},
+    "correct_outcome": "handoff",
+    "notes": "Refund above auto-approve limit routes to a human."
+  }
+]

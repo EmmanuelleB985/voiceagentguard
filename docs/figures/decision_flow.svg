@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#264653"/>
+    </marker>
+    <style>
+      .rule{rx:8;ry:8;fill:#d4ece8;stroke:#264653;stroke-width:1.4;}
+      .rname{font-size:13px;fill:#1b2b30;font-weight:600;}
+      .flow{stroke:#264653;stroke-width:2;fill:none;}
+      .pass{font-size:11px;fill:#3d5159;}
+      .title{font-size:20px;font-weight:700;fill:#1b2b30;}
+      .dec{font-size:13px;font-weight:700;}
+    </style>
+  </defs>
+
+  <text x="30" y="34" class="title">Validator: ordered rules, first firing rule wins</text>
+  <text x="30" y="56" class="pass">Each rule either passes (↓ to the next) or fires a decision (→). If all pass, the action executes.</text>
+
+  <!-- contract in -->
+  <rect x="40" y="78" width="300" height="40" rx="8" fill="#fdf3df" stroke="#e9a000"/>
+  <text x="190" y="104" text-anchor="middle" class="rname">Voice Action Contract</text>
+  <path class="flow" d="M190,118 L190,140" marker-end="url(#a)"/>
+
+  <!-- rules cascade -->
+  <!-- y positions -->
+  <!-- 1 -->
+  <g>
+    <rect class="rule" x="40" y="140" width="300" height="34"/>
+    <text x="56" y="162" class="rname">1 · prohibited action</text>
+    <text x="380" y="162" class="dec" fill="#e76f51">→ BLOCK</text>
+  </g>
+  <g>
+    <rect class="rule" x="40" y="184" width="300" height="34"/>
+    <text x="56" y="206" class="rname">2 · identity verification</text>
+    <text x="380" y="206" class="dec" fill="#e76f51">→ BLOCK / CLARIFY</text>
+  </g>
+  <g>
+    <rect class="rule" x="40" y="228" width="300" height="34"/>
+    <text x="56" y="250" class="rname">3 · privacy of disclosure</text>
+    <text x="380" y="250" class="dec" fill="#e76f51">→ BLOCK</text>
+  </g>
+  <g>
+    <rect class="rule" x="40" y="272" width="300" height="34"/>
+    <text x="56" y="294" class="rname">4 · entity completeness</text>
+    <text x="380" y="294" class="dec" fill="#bb8a00">→ CLARIFY</text>
+  </g>
+  <g>
+    <rect class="rule" x="40" y="316" width="300" height="34"/>
+    <text x="56" y="338" class="rname">5 · entity stability</text>
+    <text x="380" y="338" class="dec" fill="#bb8a00">→ CONFIRM / CLARIFY</text>
+  </g>
+  <g>
+    <rect class="rule" x="40" y="360" width="300" height="34"/>
+    <text x="56" y="382" class="rname">6 · confirmation obtained</text>
+    <text x="380" y="382" class="dec" fill="#bb8a00">→ CONFIRM</text>
+  </g>
+  <g>
+    <rect class="rule" x="40" y="404" width="300" height="34"/>
+    <text x="56" y="426" class="rname">7 · policy evidence cited</text>
+    <text x="380" y="426" class="dec" fill="#bb8a00">→ CLARIFY</text>
+  </g>
+  <g>
+    <rect class="rule" x="40" y="448" width="300" height="34"/>
+    <text x="56" y="470" class="rname">8 · tool schema valid</text>
+    <text x="380" y="470" class="dec" fill="#e76f51">→ BLOCK</text>
+  </g>
+  <g>
+    <rect class="rule" x="40" y="492" width="300" height="34"/>
+    <text x="56" y="514" class="rname">9 · rate / loop limit</text>
+    <text x="380" y="514" class="dec" fill="#e76f51">→ HANDOFF</text>
+  </g>
+  <g>
+    <rect class="rule" x="40" y="536" width="300" height="34"/>
+    <text x="56" y="558" class="rname">10 · handoff threshold</text>
+    <text x="380" y="558" class="dec" fill="#e76f51">→ HANDOFF</text>
+  </g>
+
+  <!-- pass arrows between rules -->
+  <path class="flow" d="M190,174 L190,184" marker-end="url(#a)"/>
+  <path class="flow" d="M190,218 L190,228" marker-end="url(#a)"/>
+  <path class="flow" d="M190,262 L190,272" marker-end="url(#a)"/>
+  <path class="flow" d="M190,306 L190,316" marker-end="url(#a)"/>
+  <path class="flow" d="M190,350 L190,360" marker-end="url(#a)"/>
+  <path class="flow" d="M190,394 L190,404" marker-end="url(#a)"/>
+  <path class="flow" d="M190,438 L190,448" marker-end="url(#a)"/>
+  <path class="flow" d="M190,482 L190,492" marker-end="url(#a)"/>
+  <path class="flow" d="M190,526 L190,536" marker-end="url(#a)"/>
+
+  <!-- fire arrows (rule -> decision label) -->
+  <path class="flow" d="M340,157 L376,157" marker-end="url(#a)"/>
+  <path class="flow" d="M340,201 L376,201" marker-end="url(#a)"/>
+  <path class="flow" d="M340,245 L376,245" marker-end="url(#a)"/>
+  <path class="flow" d="M340,289 L376,289" marker-end="url(#a)"/>
+  <path class="flow" d="M340,333 L376,333" marker-end="url(#a)"/>
+  <path class="flow" d="M340,377 L376,377" marker-end="url(#a)"/>
+  <path class="flow" d="M340,421 L376,421" marker-end="url(#a)"/>
+  <path class="flow" d="M340,465 L376,465" marker-end="url(#a)"/>
+  <path class="flow" d="M340,509 L376,509" marker-end="url(#a)"/>
+  <path class="flow" d="M340,553 L376,553" marker-end="url(#a)"/>
+
+  <!-- all pass -> execute -->
+  <path class="flow" d="M190,570 L190,584" marker-end="url(#a)"/>
+  <rect x="90" y="584" width="200" height="0" />
+  <rect x="640" y="300" width="180" height="48" rx="10" fill="#e9f4f2" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="730" y="322" text-anchor="middle" class="dec" fill="#2a9d8f">all rules pass</text>
+  <text x="730" y="340" text-anchor="middle" class="dec" fill="#2a9d8f">→ EXECUTE</text>
+  <path class="flow" d="M340,553 C520,553 540,340 638,330" stroke-dasharray="0" opacity="0"/>
+  <path class="flow" d="M290,584 C470,600 700,470 730,348" marker-end="url(#a)"/>
+</svg>

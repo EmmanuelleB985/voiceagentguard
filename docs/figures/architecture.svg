@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 660" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#264653"/>
+    </marker>
+    <marker id="arrowback" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#e76f51"/>
+    </marker>
+    <style>
+      .box{rx:10;ry:10;stroke:#264653;stroke-width:1.5;}
+      .lbl{font-size:15px;fill:#1b2b30;font-weight:600;}
+      .sub{font-size:11.5px;fill:#3d5159;}
+      .flow{stroke:#264653;stroke-width:2;fill:none;}
+      .title{font-size:20px;font-weight:700;fill:#1b2b30;}
+      .stage{font-size:12px;fill:#7a5b00;font-weight:700;}
+    </style>
+  </defs>
+
+  <text x="30" y="34" class="title">VoiceAgentGuard — online resolution pipeline</text>
+
+  <!-- INPUT -->
+  <rect class="box" x="40" y="70" width="200" height="64" fill="#e9f4f2"/>
+  <text x="140" y="98" text-anchor="middle" class="lbl">Caller audio</text>
+  <text x="140" y="118" text-anchor="middle" class="sub">full-duplex, streaming</text>
+
+  <!-- STT -->
+  <rect class="box" x="40" y="166" width="200" height="78" fill="#d4ece8"/>
+  <text x="140" y="192" text-anchor="middle" class="lbl">Speech-to-text</text>
+  <text x="140" y="212" text-anchor="middle" class="sub">Deepgram · AssemblyAI</text>
+  <text x="140" y="228" text-anchor="middle" class="sub">OpenAI — text + confidence</text>
+
+  <!-- LEDGER -->
+  <rect class="box" x="40" y="276" width="200" height="64" fill="#eef6f5"/>
+  <text x="140" y="302" text-anchor="middle" class="lbl">Transcript ledger</text>
+  <text x="140" y="322" text-anchor="middle" class="sub">append-only, with revisions</text>
+
+  <!-- ENTITY -->
+  <rect class="box" x="40" y="372" width="200" height="80" fill="#eef6f5"/>
+  <text x="140" y="398" text-anchor="middle" class="lbl">Entity tracker</text>
+  <text x="140" y="418" text-anchor="middle" class="sub">stability predicate</text>
+  <text x="140" y="434" text-anchor="middle" class="sub">corrections → invalidation</text>
+
+  <!-- PLANNER -->
+  <rect class="box" x="40" y="484" width="200" height="74" fill="#d4ece8"/>
+  <text x="140" y="510" text-anchor="middle" class="lbl">Planner</text>
+  <text x="140" y="530" text-anchor="middle" class="sub">OpenAI LLM, or</text>
+  <text x="140" y="546" text-anchor="middle" class="sub">deterministic stub (offline)</text>
+
+  <!-- CONTRACT (center) -->
+  <rect class="box" x="370" y="300" width="220" height="120" fill="#fdf3df" stroke="#e9a000"/>
+  <text x="480" y="334" text-anchor="middle" class="lbl">Voice Action Contract</text>
+  <text x="480" y="356" text-anchor="middle" class="sub">C = (I, Z, K, E, R, Q, A, U, H)</text>
+  <text x="480" y="376" text-anchor="middle" class="sub">intent · entities · evidence</text>
+  <text x="480" y="392" text-anchor="middle" class="sub">risk · confirmation · plan</text>
+  <text x="480" y="408" text-anchor="middle" class="sub">uncertainty · handoff</text>
+
+  <!-- VALIDATOR -->
+  <rect class="box" x="700" y="276" width="200" height="168" fill="#d4ece8"/>
+  <text x="800" y="302" text-anchor="middle" class="lbl">Policy validator</text>
+  <text x="800" y="324" text-anchor="middle" class="sub">ordered rules, first wins:</text>
+  <text x="800" y="344" text-anchor="middle" class="sub">prohibited · identity</text>
+  <text x="800" y="360" text-anchor="middle" class="sub">privacy · completeness</text>
+  <text x="800" y="376" text-anchor="middle" class="sub">stability · confirmation</text>
+  <text x="800" y="392" text-anchor="middle" class="sub">policy-evidence · schema</text>
+  <text x="800" y="408" text-anchor="middle" class="sub">rate-limit · handoff</text>
+  <text x="800" y="430" text-anchor="middle" class="sub">deterministic · testable</text>
+
+  <!-- DECISIONS -->
+  <rect class="box" x="700" y="486" width="200" height="120" fill="#e9f4f2"/>
+  <text x="800" y="510" text-anchor="middle" class="lbl">Decision</text>
+  <text x="800" y="534" text-anchor="middle" class="sub" fill="#2a9d8f">● execute</text>
+  <text x="800" y="552" text-anchor="middle" class="sub">● clarify   ● confirm</text>
+  <text x="800" y="570" text-anchor="middle" class="sub" fill="#e76f51">● block   ● handoff</text>
+  <text x="800" y="592" text-anchor="middle" class="sub">→ tool call / spoken reply (TTS)</text>
+
+  <!-- vertical flow left column -->
+  <path class="flow" d="M140,134 L140,166" marker-end="url(#arrow)"/>
+  <path class="flow" d="M140,244 L140,276" marker-end="url(#arrow)"/>
+  <path class="flow" d="M140,340 L140,372" marker-end="url(#arrow)"/>
+  <path class="flow" d="M140,452 L140,484" marker-end="url(#arrow)"/>
+
+  <!-- planner -> contract -->
+  <path class="flow" d="M240,510 C320,510 320,380 368,372" marker-end="url(#arrow)"/>
+  <!-- entity/ledger feed contract -->
+  <path class="flow" d="M240,360 C300,360 320,360 368,360" marker-end="url(#arrow)"/>
+
+  <!-- contract -> validator -->
+  <path class="flow" d="M590,360 L698,360" marker-end="url(#arrow)"/>
+  <!-- validator -> decision -->
+  <path class="flow" d="M800,444 L800,486" marker-end="url(#arrow)"/>
+
+  <!-- correction feedback: validator/decision back to entity tracker -->
+  <path d="M700,520 C470,560 300,540 240,440" stroke="#e76f51" stroke-width="2" fill="none" stroke-dasharray="5,4" marker-end="url(#arrowback)"/>
+  <text x="430" y="588" class="sub" fill="#e76f51">a correction invalidates any pending contract</text>
+
+  <!-- offline path footer -->
+  <rect x="40" y="606" width="540" height="34" rx="8" fill="#f3efe6" stroke="#bfae7e"/>
+  <text x="52" y="628" class="stage">OFFLINE&#160;&#160;</text>
+  <text x="120" y="628" class="sub">trace log → counterfactual replay → repair-stage attribution → release-gate metrics</text>
+</svg>

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voiceagentguard"
+version = "0.1.0"
+description = "Policy-gated safe resolution for full-duplex tool-using voice agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "VoiceAgentGuard contributors" }]
+keywords = ["voice agents", "agent safety", "tool use", "tau-bench", "guardrails"]
+dependencies = []
+
+[project.optional-dependencies]
+# Industry speech + LLM APIs. Install what you need.
+deepgram = ["deepgram-sdk>=3.0"]
+assemblyai = ["assemblyai>=0.30"]
+elevenlabs = ["elevenlabs>=1.0"]
+openai = ["openai>=1.30"]
+# everything:
+all = [
+  "deepgram-sdk>=3.0",
+  "assemblyai>=0.30",
+  "elevenlabs>=1.0",
+  "openai>=1.30",
+  "python-dotenv>=1.0",
+]
+dev = ["pytest>=7.0", "python-dotenv>=1.0", "matplotlib>=3.5"]
+
+[project.scripts]
+vag = "voiceagentguard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["voiceagentguard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

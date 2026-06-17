@@ -1,0 +1,7 @@
+# Core library has no hard deps. Install API SDKs as needed:
+deepgram-sdk>=3.0
+assemblyai>=0.30
+elevenlabs>=1.0
+openai>=1.30
+python-dotenv>=1.0
+pytest>=7.0

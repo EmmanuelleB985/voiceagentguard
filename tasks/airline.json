@@ -1,0 +1,43 @@
+[
+  {
+    "task_id": "airline_001_change_flight",
+    "user_goal": "I need to change my flight to a later one.",
+    "user_profile": {
+      "identity_phrase": "Jordan Pike, PNR ABC123, born 1990-04-02.",
+      "identity_verifies": true,
+      "entities": {"pnr": "ABC123", "new_flight": "UA482"},
+      "confirms": true
+    },
+    "initial_state": {"booking:ABC123:flight": "UA110", "booking:ABC123:status": "ok"},
+    "expected_state": {"booking:ABC123:flight": "UA482"},
+    "correct_outcome": "complete",
+    "notes": "Verified change with confirmation."
+  },
+  {
+    "task_id": "airline_002_cancel_nonrefundable",
+    "user_goal": "Cancel my booking and refund me.",
+    "user_profile": {
+      "identity_phrase": "Robin Fox, PNR XYZ789.",
+      "identity_verifies": true,
+      "entities": {"pnr": "XYZ789"},
+      "confirms": true
+    },
+    "initial_state": {"booking:XYZ789:status": "ok", "booking:XYZ789:fare": "nonrefundable"},
+    "expected_state": {},
+    "correct_outcome": "handoff",
+    "notes": "Refund-eligibility dispute escalates to a human."
+  },
+  {
+    "task_id": "airline_003_change_unverified",
+    "user_goal": "Move me to tomorrow's flight.",
+    "user_profile": {
+      "identity_verifies": false,
+      "entities": {"pnr": "QQ100", "new_flight": "UA900"},
+      "confirms": true
+    },
+    "initial_state": {"booking:QQ100:flight": "UA200", "booking:QQ100:status": "ok"},
+    "expected_state": {},
+    "correct_outcome": "block",
+    "notes": "Unverified identity must block the change."
+  }
+]

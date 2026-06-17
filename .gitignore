@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.env
+.venv/
+venv/
+results/
+tables/
+*.mp3
+*.wav
+.pytest_cache/
+.DS_Store
+tasks_large/
+tasks_real/
