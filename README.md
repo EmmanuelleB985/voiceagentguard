@@ -1,4 +1,4 @@
-# VoiceAgentGuard
+# VoiceAgentGuard [EMNLP2026 Ind]
 
 **A policy-gated safety layer for full-duplex, tool-using voice agents.** The
 agent's intent to call a tool is compiled into a structured **Voice Action
